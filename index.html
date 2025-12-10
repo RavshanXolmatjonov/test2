@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="rasmkeyingi.css">
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slides">
+            <img src="1.jpg" class="active">
+            <img src="2.jpg">
+            <img src="3.jpg">
+            <img src="4.jpg">
+            <img src="5.jpg">
+        </div>
+        <div class="buttons">
+            <span class="next">&#10095;</span>
+            <span class="prev">&#10094;</span>
+        </div>
+        <div class="dotsContainer">
+            <div class="dot active" attr='0' onclick="switchImage(this)"></div>
+            <div class="dot" attr='1' onclick="switchImage(this)"></div>
+            <div class="dot" attr='2' onclick="switchImage(this)"></div>
+            <div class="dot" attr='3' onclick="switchImage(this)"></div>
+            <div class="dot" attr='4' onclick="switchImage(this)"></div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        let slideImages = document.querySelectorAll('img');
+        let next = document.querySelector('.next');
+         let prev = document.querySelector('.prev');
+         let dots = document.querySelectorAll('.dot');
+
+         var counter = 0;
+
+         next.addEventListener('click', slideNext);
+         function slideNext(){
+            slideImages[counter].style.animation = 'next1 0.5s ease-in forwards';
+            if(counter >= slideImages.length-1){
+                counter = 0;
+            }
+            else{
+                counter++;
+            }
+            slideImages[counter].style.animation = 'next2 0.5s ease-in forwards';
+            indicators();
+         }
+
+
+         prev.addEventListener('click', slidePrev);
+         function slidePrev(){
+            slideImages[counter].style.animation = 'prev1 0.5s ease-in forwards';
+            if(counter ==0 ){
+                counter = slideImages.length-1;
+            }
+            else{
+                counter--;
+            }
+            slideImages[counter].style.animation = 'prev2 0.5s ease-in forwards';
+            indicators();
+         }
+
+         function autoSliding(){
+            deletInterval = setInterval(timer, 3000);
+            function timer(){
+                slideNext();
+                indicators();
+            }
+         }
+         autoSliding();
+
+         const container = document.querySelector('.slide-container');
+         container.addEventListener('mouseover', function(){
+            clearInterval(deletInterval);
+         });
+
+         container.addEventListener('mouseout' , autoSliding);
+
+          function indicators(){
+            for(i = 0; i < dots.length; i++){
+                dots[i].className = dots[i].className.replace(' active', '');
+            }
+            dots[counter].className += ' active';
+          }
+
+function switchImage(currentImage){
+    currentImage.classList.add('active');
+    var imageId = currentImage.getAttribute('attr');
+    if(imageId > counter){
+        slideImages[counter].style.animation = 'next1 0.5s ease-in forwards';
+        counter = imageId;
+        slideImages[counter].style.animation = 'next2 0.5s ease-in forwards'; 
+    }
+    else if (imageId == counter){
+        return;
+    }
+    else{
+      slideImages[counter].style.animation = 'prev1 0.5s ease-in forwards';
+        counter = imageId;
+        slideImages[counter].style.animation = 'prev2 0.5s ease-in forwards';   
+    }
+    indicators();
+}
+
+
+
+    </script>
+</body>
+</html>
